@@ -1,0 +1,118 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User model - Each client/customer
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String   // bcrypt hashed
+  name      String
+
+  // Client settings
+  siteUrl       String?
+  magazordUrl   String?
+  magazordUser  String?
+  magazordPass  String?  // Encrypted
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  products   Product[]
+  categories Category[]
+  comments   Comment[]
+
+  @@map("users")
+}
+
+// Product synced from Magazord
+model Product {
+  id              Int      @id
+  codigo          String
+  nome            String
+  modelo          String?
+  acompanha       String?  @db.Text
+  palavraChave    String?  @db.Text
+  tipo            Int?
+  marca           Int?
+  ativo           Boolean  @default(true)
+  categorias      Int[]    // Array of category IDs
+
+  // User relation (multi-tenant)
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  syncedAt        DateTime @default(now())
+
+  // Relations
+  comments        Comment[]
+
+  @@unique([id, userId])
+  @@index([userId, codigo])
+  @@index([userId, ativo])
+  @@map("products")
+}
+
+// Category synced from Magazord
+model Category {
+  id       Int      @id
+  nome     String
+  pai      Int?     // Parent category ID
+
+  // User relation (multi-tenant)
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  syncedAt DateTime @default(now())
+
+  // Relations
+  comments Comment[]
+
+  @@unique([id, userId])
+  @@index([userId])
+  @@index([userId, pai])
+  @@map("categories")
+}
+
+// Comment - Can be attached to Product OR Category
+model Comment {
+  id         String   @id @default(cuid())
+
+  // Comment content
+  authorName String
+  text       String   @db.Text
+  rating     Int      // 1-5 stars
+  city       String?
+  state      String?
+  photo      String?  // URL or file path
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relation to Product (specific product) OR Category (all products in category)
+  // Only one should be set, not both
+  productId  Int?
+  product    Product? @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  categoryId Int?
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  // User relation (multi-tenant)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([categoryId])
+  @@index([userId])
+  @@index([userId, productId])
+  @@index([userId, categoryId])
+  @@map("comments")
+}

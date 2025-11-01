@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo de Uso do Widget de Comentários</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f9fafb;
+    }
+    .product {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    .product h1 {
+      margin-top: 0;
+    }
+    .product-price {
+      font-size: 24px;
+      color: #059669;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+    .buy-button {
+      background: #059669;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .buy-button:hover {
+      background: #047857;
+    }
+    .comments-section {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .comments-section h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="product">
+    <h1>Passadeira Em Couro 3D Geométrico Modelo Folha Marrom Escuro</h1>
+    <p>Passadeira de couro sintético com design moderno e elegante. Perfeita para decorar sua sala ou quarto.</p>
+    <div class="product-price">R$ 299,90</div>
+    <button class="buy-button">Comprar Agora</button>
+  </div>
+
+  <div class="comments-section">
+    <h2>O que nossos clientes estão dizendo</h2>
+
+    <!-- Container onde os comentários serão renderizados -->
+    <div id="comments-widget"></div>
+  </div>
+
+  <!-- Widget de Comentários -->
+  <script
+    src="http://SEU_IP:4000/widget/embed.js"
+    data-product-sku="1007"
+    data-container-id="comments-widget"
+    data-theme="light">
+  </script>
+
+  <!--
+    INSTRUÇÕES:
+
+    1. Substitua SEU_IP pelo IP ou domínio do seu servidor
+    2. Substitua "1007" pelo SKU do produto
+    3. (Opcional) Mude data-container-id se quiser outro ID
+    4. (Opcional) Mude data-theme para "dark" se preferir
+
+    EXEMPLO REAL:
+    <script
+      src="http://192.168.1.100:4000/widget/embed.js"
+      data-product-sku="1007"
+      data-container-id="comments-widget">
+    </script>
+  -->
+</body>
+</html>
